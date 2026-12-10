@@ -1,0 +1,55 @@
+COMPANY,FIELDS,TAGS,CONFIRMED TO WORK
+Google,Technology,,F
+Microsoft,Technology,,F
+Adobe,Technology,,F
+Salesforce,Technology,,F
+ServiceNow,Technology,,F
+IBM,Technology,,F
+LinkedIn,Technology,,T
+Cisco,Technology,,F
+Constellation,Technology,,F
+Oracle,Technology,,F
+Fidelity,Technology,,F
+LexisNexis,Technology,,F
+Tyler,Technology,,F
+MongoDB,Technology,,T
+HP,Technology,,T
+PaloAlto,Technology,,F
+Cognizant,Technology,,F
+Infosys,Technology,,F
+Intuit,Technology,,F
+Leidos,Technology,,F
+Meta,Technology,,F
+Yardi,Technology,,F
+Facebook,Technology,,F
+Rackspace,Technology,,T
+Wipro,Technology,,F
+CGI,Technology,,F
+SAS,Technology,,T
+GoDaddy,Technology,,T
+Deluxe,Technology,,F
+Block,Technology,,T
+CDW,Technology,,F
+Everforth,Technology,,F
+CDK,Technology,,F
+UKG,Technology,,F
+Epic,Technology,,F
+Discord,Technology,,T
+DuckDuckGo,Technology,,F
+Framework,Technology,,F
+Sony,"Technology, Media",,F
+ABC,Technology,,T
+ddg,Technology,,F
+mozilla,Technology,,T
+Nintendo,"Technology, Media",,T
+Sega,"Technology, Media",,F
+EA,Media,,F
+Activision,Media,,F
+Disney,Media,,T
+Netflix,Media,,F
+Comcast,Media,,F
+WPP,Media,,T
+Hearst,Media,,T
+Publicis,Media,,F
+Ubisoft,Media,,F
+2K,Media,,T
