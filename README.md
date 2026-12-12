@@ -1,4 +1,4 @@
-# Job Search
+# ECT-437: Job Search
 
 ## Name
 Job Search
@@ -10,7 +10,7 @@ A simple job search tool that, to give a list of jobs based on user's specificat
 Download the repository as a zip. After unzipping it, run main.py.
 
 ## Usage
-No general usage, as project is still under development.
+No general usage, as project is still in development.
 
 ## Roadmap
 Working on refining existing features such as job search, and add new ones.
