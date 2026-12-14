@@ -11,10 +11,12 @@ from scrapers.greenhouse import fetch_greenhouse_jobs
 from scrapers.lever import fetch_lever_jobs
 from storage.exporter import save_to_csv, save_to_json
 
-
 #general TODOS
 #TODO add command to skip the program printing out the top results based on how recently it was posted
+#TODO write to companies.csv "T" when a site pull succeeds so that it'll run on strict mode from now on
 
+#known issues and bugs
+#1: some of the varible names should be made clearer
 
 def main() -> None:
     #init constants
@@ -252,7 +254,7 @@ def main() -> None:
 
     for slug, name in lever_boards:
         try:
-            jobs = fetch_lever_jobs(slug, name)
+            jobs = fetch_lever_jobs(slug, userTitle, name)
             cPrint(f"\r[Lever] {name}: fetched {len(jobs)} jobs",not MUTE)
             all_jobs.extend(jobs)
         except requests.RequestException as err:

@@ -5,7 +5,6 @@ from config import HEADERS, TIMEOUT_SECONDS
 from models.job import JobPosting
 from utils.text_helpers import infer_workplace_type, strip_html
 
-#TODO add feature that doesn't save the entry unless the job title includes one of titles given
 def fetch_greenhouse_jobs(board_token: str, acceptedTitles: list, company_name: Optional[str] = None) -> list[JobPosting]: 
     """
     Fetch live postings from a company's public Greenhouse Job Board API.
@@ -24,6 +23,8 @@ def fetch_greenhouse_jobs(board_token: str, acceptedTitles: list, company_name: 
     normalized: list[JobPosting] = []
 
     for item in raw_jobs:
+
+        #Check if job title fits the filter
         accepted = False
         for i in acceptedTitles:
             if i.lower() in item.get("title", "").lower() or i=='*':
