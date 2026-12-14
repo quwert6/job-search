@@ -5,4 +5,4 @@ REQUEST_DELAY = .2
 STRICT = False
 DEBUG = False
 MUTE = False
-TOP_CHECK = 50
+TOP_CHECK = 5
