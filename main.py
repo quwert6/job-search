@@ -13,12 +13,70 @@ from storage.exporter import save_to_csv, save_to_json
 
 
 #general TODOS
-#TODO have the program print out the top results based on how recently it was posted and add command to skip it
+#TODO add command to skip the program printing out the top results based on how recently it was posted
 
 
 def main() -> None:
     #init constants
-    FIELDS = ["Technology","Media"] #TODO add programatically added fields based on companies.csv
+    FIELDS = []
+    TITLES = []
+    companyData = csv.reader(open('companies.csv'),delimiter=',')
+    
+    #find all fields according to companies.csv
+    for i in companyData:
+        if i[1]!='FIELDS':
+            k = 0
+            fieldsFinder = str(i[1])
+            while k < i[1].count(',')+1:
+                if i[1].find(',') != -1:
+                    if fieldsFinder[:(fieldsFinder.find(','))] not in FIELDS:
+                        FIELDS.append(fieldsFinder[:(fieldsFinder.find(','))])
+                        fieldsFinder = fieldsFinder[(fieldsFinder.find(','))+1:]
+                else:
+                    if fieldsFinder not in FIELDS:
+                        FIELDS.append(fieldsFinder)
+                    k=i[1].count(',')+2
+                k+=1
+
+
+    titlesData = csv.reader(open('titles.csv'),delimiter=',')
+    
+    #find all job titles according to titles.csv
+    TITLES.append([])
+    TITLES.append([])
+    TITLES.append([])
+    titlesParsed = 0
+    for i in titlesData:
+        if i[0]!='JOB TITLE':
+            TITLES[0].append(i[0])
+            TITLES[1].append([])
+            TITLES[2].append([])
+            titlesFinder = str(i[1])
+            fieldsFinder = str(i[2])
+
+            k=0
+            while k < titlesFinder.count(";")+1:
+                if titlesFinder.find(';') != -1:
+                    TITLES[1][titlesParsed].append(titlesFinder[:(titlesFinder.find(";"))])
+                    titlesFinder = titlesFinder[(titlesFinder.find(";"))+1:]
+                else:
+                    TITLES[1][titlesParsed].append(titlesFinder)
+                    k=titlesFinder.count(";")+1
+                k+=1
+            
+            k=0
+            while k < (fieldsFinder.count(";")+2):
+                if fieldsFinder.find(';') != -1:
+                    TITLES[2][titlesParsed].append(fieldsFinder[:(fieldsFinder.find(";"))])
+                    fieldsFinder = fieldsFinder[(fieldsFinder.find(";"))+1:]
+                else:
+                    TITLES[2][titlesParsed].append(fieldsFinder)
+                    k=fieldsFinder.count(";")+1
+                k+=1
+
+            titlesParsed +=1
+    
+
     COMMANDS_LETTERS = "hsdbqml"
     POSTED_AT_HEADER = 8 #TODO find this programatically so that it can be done for other headers too
 
@@ -74,8 +132,15 @@ def main() -> None:
                             unknownCommands += character
 
     DEBUG = DEBUG and not MUTE #mute overrides debug messages
+
+    #Debug Messages
     cPrint("Debug mode active.",DEBUG)
-    
+    cPrint(("FIELDS: "+str(FIELDS)),DEBUG)
+    cPrint(("TITLES: "),DEBUG)
+    for i in TITLES:
+        cPrint((str(i)),DEBUG)
+
+
     #asks user what field they want to work in
     print("Fields in csv:")
     for i in range(0,len(FIELDS),1):
@@ -119,6 +184,46 @@ def main() -> None:
         else:
             nextStep=True
 
+    cPrint("Field: "+userField,DEBUG)
+
+    #get preferred job titles
+    print("\nJob Titles in csv for "+userField+":" )
+    titlesList = []
+    titlesKeywordsList = []
+    titleInt = 0
+    for i in range(0,len(TITLES[0]),1):
+        if userField in TITLES[2][i]:
+            titlesList.append(TITLES[0][i])
+            titlesKeywordsList.append(TITLES[1][i])
+        
+    print("0- all")
+    for i in range(0,len(titlesList),1):
+        print(str(i+1)+"- "+titlesList[i])
+
+
+    nextStep = False
+    while not nextStep:
+        try:
+            titleInt = int(input("Give int in range 0-" + str(len(titlesList)) + ":"))
+        except: 
+            print("Invalid Input: defaulting to 'all'")
+            titleInt = 0
+        try:
+            if not titleInt:
+                 nextStep = True
+                 userTitle = ['*','*']
+                 break
+            else:
+                userTitle = titlesKeywordsList[titleInt-1]
+                nextStep = True
+        except:
+            nextStep = False
+
+    if titleInt:
+        cPrint("Title: "+TITLES[0][titleInt-1],DEBUG)
+    else:
+        cPrint("Title: all",DEBUG)
+
     # Add or swap companies using their career-page slugs
     greenhouse_boards = user_list
     lever_boards = user_list
@@ -131,7 +236,7 @@ def main() -> None:
     for token, name in greenhouse_boards:
         
         try:
-            jobs = fetch_greenhouse_jobs(token, name)
+            jobs = fetch_greenhouse_jobs(token, userTitle, name)
             cPrint((f"\r[Greenhouse] {name}: fetched {len(jobs)} jobs"),not MUTE)
             all_jobs.extend(jobs)
         except requests.RequestException as err:
@@ -205,10 +310,9 @@ def main() -> None:
 
 def showHelp():
     """displays the help menu"""
-    waitHelp = True
     print("Job Search Tool")
     print("-"*15 + '\n')
-    #TODO: Add description for tool
+    #TODO: Add description for Program
     print("Arguments")
     print("-"*15 + '\n')
     print("-h: [--HELP] show help screen (you know this one)")
