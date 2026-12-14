@@ -184,7 +184,45 @@ def main() -> None:
         else:
             nextStep=True
 
+    cPrint("Field: "+userField,DEBUG)
 
+    #get preferred job titles
+    print("\nJob Titles in csv for "+userField+":" )
+    titlesList = []
+    titlesKeywordsList = []
+    titleInt = 0
+    for i in range(0,len(TITLES[0]),1):
+        if userField in TITLES[2][i]:
+            titlesList.append(TITLES[0][i])
+            titlesKeywordsList.append(TITLES[1][i])
+        
+    print("0- all")
+    for i in range(0,len(titlesList),1):
+        print(str(i+1)+"- "+titlesList[i])
+
+
+    nextStep = False
+    while not nextStep:
+        try:
+            titleInt = int(input("Give int in range 0-" + str(len(titlesList)) + ":"))
+        except: 
+            print("Invalid Input: defaulting to 'all'")
+            titleInt = 0
+        try:
+            if not titleInt:
+                 nextStep = True
+                 userTitle = ['*','*']
+                 break
+            else:
+                userTitle = titlesKeywordsList[titleInt-1]
+                nextStep = True
+        except:
+            nextStep = False
+
+    if titleInt:
+        cPrint("Title: "+TITLES[0][titleInt-1],DEBUG)
+    else:
+        cPrint("Title: all",DEBUG)
 
     # Add or swap companies using their career-page slugs
     greenhouse_boards = user_list
@@ -198,7 +236,7 @@ def main() -> None:
     for token, name in greenhouse_boards:
         
         try:
-            jobs = fetch_greenhouse_jobs(token, name)
+            jobs = fetch_greenhouse_jobs(token, userTitle, name)
             cPrint((f"\r[Greenhouse] {name}: fetched {len(jobs)} jobs"),not MUTE)
             all_jobs.extend(jobs)
         except requests.RequestException as err:
